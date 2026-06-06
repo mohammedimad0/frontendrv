@@ -9,6 +9,7 @@ import BreathingExercise from '../../components/personalize/BreathingExercise'
 import { computeDashboard, BehaviorMetrics, DashboardData, ProfileKey } from '../../lib/aiSimulator'
 import { useAccessibility } from '../../hooks/useAccessibility'
 import { ambientSynth } from '../../lib/ambientSynth'
+import { ARPdfViewer } from '../../components/shared/ARPdfViewer'
 
 export default function DashboardPage() {
     const { prefs } = useAccessibility()
@@ -55,6 +56,9 @@ export default function DashboardPage() {
     const [activeSentenceIndex, setActiveSentenceIndex] = useState<number | null>(null)
     const [ttsWordIndex, setTtsWordIndex] = useState(-1)
     const [rulerTop, setRulerTop] = useState(60)
+
+    // AR PDF Viewer State
+    const [arViewerOpen, setArViewerOpen] = useState(false)
 
     // Parent/Teacher Panel State
     const [showTeacherPanel, setShowTeacherPanel] = useState(false)
@@ -235,16 +239,18 @@ export default function DashboardPage() {
     const sentences = lessonText.match(/[^.!?]+[.!?]+(?:\s+|$)/g) || [lessonText]
 
     return (
+        <>
         <main className={`min-h-screen relative py-6 px-4 sm:px-6 transition-all duration-700 bg-gradient-to-br ${getDashboardThemeBg()}`}>
             {/* Background elements */}
-            <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-violet-200/20 blur-[100px] rounded-full pointer-events-none" />
-            <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-sky-200/20 blur-[100px] rounded-full pointer-events-none" />
+            <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-violet-200/20 blur-[100px] rounded-full pointer-events-none animate-float-gentle" />
+            <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-sky-200/20 blur-[100px] rounded-full pointer-events-none animate-float-gentle" style={{ animationDelay: '1.5s' }} />
+            <div className="absolute top-[40%] left-[60%] w-[300px] h-[300px] bg-indigo-300/10 blur-[80px] rounded-full pointer-events-none animate-float-gentle" style={{ animationDelay: '3s' }} />
 
             <AccessibilityToolbar />
 
             <div className="max-w-7xl mx-auto space-y-6 relative z-10">
                 {/* Header Section */}
-                <header className={`flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-[32px] shadow-sm backdrop-blur-md ${getCardStyle()}`}>
+                <header className={`flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-[32px] shadow-sm backdrop-blur-md animate-fade-in-up ${getCardStyle()}`}>
                     <div className="flex items-center gap-4">
                         <div className="w-14 h-14 bg-gradient-to-tr from-violet-600 to-indigo-600 rounded-full flex items-center justify-center text-2xl shadow-md">
                             🎯
@@ -291,7 +297,7 @@ export default function DashboardPage() {
                     {!isOneTaskAtATime && (
                         <aside className="space-y-6 flex flex-col">
                             {/* Profile Presets Selector */}
-                            <div className={`rounded-[32px] p-5 shadow-sm backdrop-blur-lg space-y-4 ${getCardStyle()}`}>
+                            <div className={`rounded-[32px] p-5 shadow-sm backdrop-blur-lg space-y-4 interactive-card animate-card-entrance delay-100 ${getCardStyle()}`}>
                                 <div>
                                     <h3 className={`text-base font-bold ${getHeadingStyle()}`}>Adaptive Space</h3>
                                     <p className={`text-xs mt-0.5 ${getSubtextStyle()}`}>Switch settings live to fit current mood:</p>
@@ -324,7 +330,7 @@ export default function DashboardPage() {
                             </div>
 
                             {/* Suggested Ambiance Playlists */}
-                            <div className={`rounded-[32px] p-5 shadow-sm backdrop-blur-lg space-y-3 ${getCardStyle()}`}>
+                            <div className={`rounded-[32px] p-5 shadow-sm backdrop-blur-lg space-y-3 interactive-card animate-card-entrance delay-200 ${getCardStyle()}`}>
                                 <div>
                                     <h3 className={`text-base font-bold ${getHeadingStyle()}`}>Study Sound Ambiance</h3>
                                     <p className={`text-xs ${getSubtextStyle()}`}>Programmatic sound synthesis:</p>
@@ -372,7 +378,7 @@ export default function DashboardPage() {
                             />
 
                             {/* Quick Stats Card */}
-                            <div className={`rounded-[32px] p-5 shadow-sm backdrop-blur-lg space-y-3 ${getCardStyle()}`}>
+                            <div className={`rounded-[32px] p-5 shadow-sm backdrop-blur-lg space-y-3 interactive-card animate-card-entrance delay-400 ${getCardStyle()}`}>
                                 <h3 className={`text-base font-bold ${getHeadingStyle()}`}>⚡ Session Stats</h3>
                                 <div className="space-y-2">
                                     {[
@@ -403,7 +409,7 @@ export default function DashboardPage() {
                         {/* Interactive Widgets & Toolbar: Focus/OneTask Toggle */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {/* Mood Tracker - interactive cards */}
-                            <div className={`rounded-3xl p-4 shadow-sm backdrop-blur-lg space-y-2 ${getCardStyle()}`}>
+                            <div className={`rounded-3xl p-4 shadow-sm backdrop-blur-lg space-y-2 interactive-card animate-card-entrance delay-100 ${getCardStyle()}`}>
                                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Current Study Mood</h4>
                                 <div className="grid grid-cols-4 gap-1.5">
                                     {[
@@ -430,7 +436,7 @@ export default function DashboardPage() {
                             </div>
 
                             {/* One Task Focus Toggle */}
-                            <div className={`rounded-3xl p-4 shadow-sm backdrop-blur-lg flex items-center justify-between ${getCardStyle()}`}>
+                            <div className={`rounded-3xl p-4 shadow-sm backdrop-blur-lg flex items-center justify-between interactive-card animate-card-entrance delay-200 ${getCardStyle()}`}>
                                 <div>
                                     <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">One-Task-At-A-Time</h4>
                                     <p className={`text-xs mt-0.5 ${getSubtextStyle()}`}>Hide sidebar controls completely.</p>
@@ -451,7 +457,7 @@ export default function DashboardPage() {
                         </div>
 
                         {/* Pomodoro Timer - with ring progress */}
-                        <div className={`rounded-3xl p-5 shadow-sm backdrop-blur-lg ${getCardStyle()}`}>
+                        <div className={`rounded-3xl p-5 shadow-sm backdrop-blur-lg interactive-card animate-card-entrance delay-300 ${getCardStyle()}`}>
                             <div className="flex items-center justify-between gap-4 flex-wrap">
                                 {/* Ring + Time */}
                                 <div className="flex items-center gap-4">
@@ -529,7 +535,7 @@ export default function DashboardPage() {
                         </div>
 
                         {/* Textbook Chapters Library */}
-                        <div className={`rounded-[32px] p-6 shadow-xl space-y-4 ${getCardStyle()}`}>
+                        <div className={`rounded-[32px] p-6 shadow-xl space-y-4 interactive-card animate-card-entrance delay-400 ${getCardStyle()}`}>
                             <div className="space-y-1">
                                 <h3 className={`text-lg font-bold ${getHeadingStyle()}`}>📖 Your Textbook Library</h3>
                                 <p className={`text-xs ${getSubtextStyle()}`}>Select a chapter uploaded by your teacher to start reading with AI personalization:</p>
@@ -545,23 +551,24 @@ export default function DashboardPage() {
                                 </div>
                             ) : (
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    {chapters.map((ch) => (
+                                    {chapters.map((ch, idx) => (
                                         <div
                                             key={ch.chapter_id}
-                                            className={`rounded-2xl p-4 border transition cursor-pointer flex flex-col justify-between gap-3 ${
+                                            className={`rounded-2xl p-4 border cursor-pointer flex flex-col justify-between gap-3 interactive-card animate-card-entrance group ${
                                                 isDarkTheme
-                                                    ? 'border-slate-800 bg-slate-900/50 hover:border-slate-700'
-                                                    : 'border-slate-200 bg-slate-50/50 hover:border-violet-300 shadow-sm hover:shadow-md'
+                                                    ? 'border-slate-800 bg-slate-900/50 hover:border-violet-500/50'
+                                                    : 'border-slate-200 bg-slate-50/50 hover:border-violet-300 shadow-sm hover:shadow-lg'
                                             }`}
+                                            style={{ animationDelay: `${(idx + 1) * 100}ms` }}
                                             onClick={() => router.push(`/student/${ch.chapter_id}`)}
                                         >
                                             <div className="space-y-1">
                                                 <span className="text-[9px] font-bold uppercase tracking-wider text-violet-500">{ch.subject}</span>
-                                                <h4 className="text-sm font-bold leading-snug">{ch.title}</h4>
+                                                <h4 className="text-sm font-bold leading-snug group-hover:text-violet-600 transition-colors">{ch.title}</h4>
                                                 <p className="text-[10px] text-slate-400">Class {ch.class_level} • {ch.board.toUpperCase()}</p>
                                             </div>
                                             <button
-                                                className="w-full py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-all shadow-sm"
+                                                className="w-full py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-all shadow-sm group-hover:shadow-violet-200 group-hover:shadow-md"
                                             >
                                                 Start Personalised Study
                                             </button>
@@ -571,10 +578,107 @@ export default function DashboardPage() {
                             )}
                         </div>
 
+                        {/* ═══ AR PDF Learning Lab ═══ */}
+                        <div className={`rounded-[32px] overflow-hidden shadow-xl animate-card-entrance delay-500 relative group ${getCardStyle()}`}>
+                            {/* Animated gradient border glow */}
+                            <div className="absolute inset-0 rounded-[32px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+                                style={{
+                                    background: 'linear-gradient(135deg, rgba(124,58,237,0.15), rgba(79,70,229,0.1), rgba(6,182,212,0.12))',
+                                }}
+                            />
+                            {/* AR decorative background particles */}
+                            <div className="absolute top-4 right-8 w-20 h-20 rounded-full pointer-events-none opacity-20 animate-float-gentle"
+                                style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.4) 0%, transparent 70%)' }} />
+                            <div className="absolute bottom-6 left-12 w-16 h-16 rounded-full pointer-events-none opacity-15 animate-float-gentle"
+                                style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.4) 0%, transparent 70%)', animationDelay: '1.5s' }} />
+
+                            <div className="p-6 space-y-5 relative z-10">
+                                {/* Header */}
+                                <div className="flex items-start justify-between gap-4">
+                                    <div className="space-y-1.5">
+                                        <div className="flex items-center gap-2">
+                                            <div className="w-10 h-10 rounded-2xl flex items-center justify-center text-xl animate-float-gentle"
+                                                style={{
+                                                    background: 'linear-gradient(135deg, #7c3aed, #4f46e5)',
+                                                    boxShadow: '0 0 24px rgba(124,58,237,0.4)',
+                                                }}>
+                                                🔮
+                                            </div>
+                                            <div>
+                                                <h3 className={`text-lg font-bold ${getHeadingStyle()}`}>AR PDF Learning Lab</h3>
+                                                <p className={`text-[10px] ${getSubtextStyle()}`}>Augmented Reality + Hand Tracking + Gamified Learning</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-widest"
+                                        style={{
+                                            background: isDarkTheme ? 'rgba(124,58,237,0.2)' : 'rgba(124,58,237,0.1)',
+                                            color: '#7c3aed',
+                                            border: '1px solid rgba(124,58,237,0.3)',
+                                        }}>
+                                        ✨ NEW
+                                    </span>
+                                </div>
+
+                                {/* 3-step quick guide */}
+                                <div className="grid grid-cols-3 gap-3">
+                                    {[
+                                        { step: '1', icon: '📄', title: 'Upload PDF', desc: 'Drop any textbook PDF', color: 'from-violet-500/10 to-violet-600/5', border: 'border-violet-500/20' },
+                                        { step: '2', icon: '📸', title: 'Start Camera', desc: 'Enable AR with webcam', color: 'from-indigo-500/10 to-indigo-600/5', border: 'border-indigo-500/20' },
+                                        { step: '3', icon: '✋', title: 'Learn with Gestures', desc: 'Control text with hands', color: 'from-cyan-500/10 to-cyan-600/5', border: 'border-cyan-500/20' },
+                                    ].map((s, i) => (
+                                        <div key={s.step}
+                                            className={`rounded-2xl p-3 border text-center space-y-1.5 animate-card-entrance ${
+                                                isDarkTheme ? `bg-gradient-to-b ${s.color} border-slate-700/50` : `bg-gradient-to-b ${s.color} ${s.border}`
+                                            }`}
+                                            style={{ animationDelay: `${600 + i * 150}ms` }}
+                                        >
+                                            <span className="text-2xl block">{s.icon}</span>
+                                            <span className={`text-[9px] font-bold uppercase tracking-wider ${isDarkTheme ? 'text-violet-400' : 'text-violet-600'}`}>Step {s.step}</span>
+                                            <h4 className={`text-xs font-bold ${getHeadingStyle()}`}>{s.title}</h4>
+                                            <p className={`text-[9px] leading-snug ${getSubtextStyle()}`}>{s.desc}</p>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                {/* Feature highlights row */}
+                                <div className="flex flex-wrap gap-2">
+                                    {[
+                                        { icon: '🖐️', label: '21-Point Hand Tracking' },
+                                        { icon: '🎮', label: 'Word Catch Game' },
+                                        { icon: '👆', label: 'Gesture Navigation' },
+                                        { icon: '🔊', label: 'Text-to-Speech' },
+                                    ].map((f) => (
+                                        <span key={f.label}
+                                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[9px] font-semibold ${
+                                                isDarkTheme
+                                                    ? 'bg-slate-800/60 text-slate-300 border border-slate-700/50'
+                                                    : 'bg-slate-50 text-slate-600 border border-slate-200/60'
+                                            }`}>
+                                            <span>{f.icon}</span> {f.label}
+                                        </span>
+                                    ))}
+                                </div>
+
+                                {/* Launch button */}
+                                <button
+                                    onClick={() => setArViewerOpen(true)}
+                                    className="w-full py-3.5 rounded-2xl text-white text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 group/btn hover:scale-[1.02] active:scale-[0.98]"
+                                    style={{
+                                        background: 'linear-gradient(135deg, #7c3aed, #4f46e5, #4338ca)',
+                                        boxShadow: '0 4px 24px rgba(124,58,237,0.35), 0 0 0 1px rgba(124,58,237,0.15)',
+                                    }}
+                                >
+                                    <span className="text-lg group-hover/btn:animate-bounce">🔮</span>
+                                    Launch AR PDF Viewer
+                                    <span className="text-white/50 text-xs">→</span>
+                                </button>
+                            </div>
+                        </div>
 
 
                         {/* Active Lesson Content / Quiz Workspace */}
-                        <div className={`rounded-[40px] p-6 sm:p-8 shadow-xl space-y-6 ${getCardStyle()}`}>
+                        <div className={`rounded-[40px] p-6 sm:p-8 shadow-xl space-y-6 interactive-card animate-card-entrance delay-600 ${getCardStyle()}`}>
                             {/* Lesson Navigation Header */}
                             <div className="flex items-center justify-between border-b border-slate-200/40 pb-3">
                                 <div className="space-y-1">
@@ -833,7 +937,7 @@ export default function DashboardPage() {
                         {/* Diagnostics and Routines Row under content workspace */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {/* Diagnostics Card - with animated progress bars */}
-                            <div className={`rounded-[32px] p-5 shadow-sm backdrop-blur-lg space-y-4 ${getCardStyle()}`}>
+                            <div className={`rounded-[32px] p-5 shadow-sm backdrop-blur-lg space-y-4 interactive-card animate-card-entrance delay-300 ${getCardStyle()}`}>
                                 <h3 className={`text-base font-bold ${getHeadingStyle()}`}>🧬 Cognitive Diagnostics</h3>
                                 <div className="space-y-4">
                                     {[
@@ -873,7 +977,7 @@ export default function DashboardPage() {
                             </div>
 
                             {/* Routines Schedule - with checkable items */}
-                            <div className={`rounded-[32px] p-5 shadow-sm backdrop-blur-lg space-y-3 ${getCardStyle()}`}>
+                            <div className={`rounded-[32px] p-5 shadow-sm backdrop-blur-lg space-y-3 interactive-card animate-card-entrance delay-400 ${getCardStyle()}`}>
                                 <div className="flex items-center justify-between">
                                     <h3 className={`text-base font-bold ${getHeadingStyle()}`}>📅 Study Routine</h3>
                                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
@@ -923,7 +1027,7 @@ export default function DashboardPage() {
                         </div>
 
                         {/* Parent / Teacher Insight Portal */}
-                        <footer className={`mt-4 border rounded-[32px] p-6 shadow-sm backdrop-blur-lg space-y-4 ${getCardStyle()}`}>
+                        <footer className={`mt-4 border rounded-[32px] p-6 shadow-sm backdrop-blur-lg space-y-4 interactive-card animate-card-entrance delay-500 ${getCardStyle()}`}>
                             <button
                                 onClick={() => setShowTeacherPanel(!showTeacherPanel)}
                                 className={`w-full flex items-center justify-between font-bold text-sm focus:outline-none ${getHeadingStyle()}`}
@@ -982,5 +1086,13 @@ export default function DashboardPage() {
                 <BreathingExercise onClose={() => setIsOverwhelmed(false)} />
             )}
         </main>
+
+        {/* AR PDF Viewer Modal */}
+        <ARPdfViewer
+            isOpen={arViewerOpen}
+            onClose={() => setArViewerOpen(false)}
+            mode="student"
+        />
+        </>
     )
 }

@@ -94,8 +94,10 @@ export function ARPdfViewer({ isOpen, onClose }: ARPdfViewerProps) {
 
     /* ── MediaPipe ── */
     const [mpReady, setMpReady]     = useState(false)
+    const [mpError, setMpError]     = useState<string | null>(null)
     const handsModelRef             = useRef<any>(null)
     const mpBusyRef                 = useRef(false)
+    const mpBusyTimestamp           = useRef(0)
     const mpScriptsLoaded           = useRef({ hands: false })
 
     /* ── Gesture state ── */
@@ -181,20 +183,51 @@ export function ARPdfViewer({ isOpen, onClose }: ARPdfViewerProps) {
     const tryInitMediaPipe = useCallback(() => {
         const Hands = (window as any).Hands
         if (!Hands || handsModelRef.current) return
-        const h = new Hands({
-            locateFile: (f: string) =>
-                `https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4/${f}`,
-        })
-        h.setOptions({
-            maxNumHands: 1,
-            modelComplexity: 1,
-            minDetectionConfidence: 0.78,
-            minTrackingConfidence: 0.65,
-        })
-        h.onResults(onHandResults)
-        handsModelRef.current = h
-        setMpReady(true)
+        try {
+            const h = new Hands({
+                locateFile: (f: string) =>
+                    `https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4/${f}`,
+            })
+            h.setOptions({
+                maxNumHands: 1,
+                modelComplexity: 1,
+                minDetectionConfidence: 0.65,
+                minTrackingConfidence: 0.5,
+            })
+            h.onResults(onHandResults)
+            handsModelRef.current = h
+            setMpReady(true)
+            setMpError(null)
+            console.log('[AR] MediaPipe Hands initialized successfully')
+        } catch (err: any) {
+            console.error('[AR] MediaPipe init failed:', err)
+            setMpError('Hand tracking failed to initialize. Click Retry.')
+        }
     }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+    /* Retry MediaPipe init — resets model and tries again */
+    const retryMediaPipe = useCallback(() => {
+        handsModelRef.current = null
+        mpBusyRef.current = false
+        setMpReady(false)
+        setMpError(null)
+        setTimeout(() => tryInitMediaPipe(), 500)
+    }, [tryInitMediaPipe])
+
+    /* Auto-retry MediaPipe if script is loaded but model isn't ready after camera starts */
+    useEffect(() => {
+        if (arActive && !mpReady && !handsModelRef.current && mpScriptsLoaded.current.hands) {
+            const retryTimer = setInterval(() => {
+                if (!handsModelRef.current) {
+                    console.log('[AR] Auto-retrying MediaPipe init...')
+                    tryInitMediaPipe()
+                } else {
+                    clearInterval(retryTimer)
+                }
+            }, 2000)
+            return () => clearInterval(retryTimer)
+        }
+    }, [arActive, mpReady, tryInitMediaPipe])
 
     /* ─────────────────────────────────────────
        Hand results callback (called by MediaPipe)
@@ -594,7 +627,17 @@ export function ARPdfViewer({ isOpen, onClose }: ARPdfViewerProps) {
             if (hands && !mpBusyRef.current) {
                 // Send frame to MediaPipe for hand detection
                 mpBusyRef.current = true
-                hands.send({ image: video }).catch(() => { mpBusyRef.current = false })
+                mpBusyTimestamp.current = Date.now()
+                hands.send({ image: video }).catch((err: any) => {
+                    console.warn('[AR] MediaPipe send error:', err)
+                    mpBusyRef.current = false
+                })
+            } else if (hands && mpBusyRef.current) {
+                // Recovery: if mpBusy has been stuck for >3 seconds, force reset
+                if (Date.now() - mpBusyTimestamp.current > 3000) {
+                    console.warn('[AR] MediaPipe busy timeout — forcing reset')
+                    mpBusyRef.current = false
+                }
             } else if (!hands && canvas) {
                 // Fallback: draw video directly to canvas when MediaPipe hasn't loaded yet
                 const W = video.videoWidth || canvas.clientWidth
@@ -739,7 +782,7 @@ export function ARPdfViewer({ isOpen, onClose }: ARPdfViewerProps) {
                         <div>
                             <p className="text-white font-bold text-sm leading-none">AR PDF Viewer</p>
                             <p className="text-[9px] mt-0.5" style={{ color: 'rgba(255,255,255,0.3)' }}>
-                                {mpReady ? '✅ MediaPipe Hands Active' : '⏳ Loading hand tracking…'}
+                                {mpReady ? '✅ MediaPipe Hands Active' : mpError ? `❌ ${mpError}` : '⏳ Loading hand tracking…'}
                             </p>
                         </div>
                     </div>
@@ -756,6 +799,19 @@ export function ARPdfViewer({ isOpen, onClose }: ARPdfViewerProps) {
                                     boxShadow: gameMode ? '0 0 12px rgba(251,191,36,0.25)' : undefined,
                                 }}>
                                 🎮 {gameMode ? 'Exit Game' : 'Play Game'}
+                            </button>
+                        )}
+
+                        {/* Retry hand tracking (when camera active but MP not loaded) */}
+                        {arActive && !mpReady && (
+                            <button onClick={retryMediaPipe}
+                                className="flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-bold rounded-xl transition-all hover:scale-105 animate-pulse"
+                                style={{
+                                    background: 'rgba(245,158,11,0.2)',
+                                    color: '#fbbf24',
+                                    border: '1px solid rgba(245,158,11,0.4)',
+                                }}>
+                                🔄 Retry Tracking
                             </button>
                         )}
 
@@ -1031,11 +1087,21 @@ export function ARPdfViewer({ isOpen, onClose }: ARPdfViewerProps) {
                                     </p>
                                 </div>
                                 {cameraError && <div className="px-4 py-3 rounded-xl text-xs text-red-300 max-w-sm" style={{background:'rgba(239,68,68,0.1)',border:'1px solid rgba(239,68,68,0.3)'}}>⚠️ {cameraError}</div>}
-                                <button onClick={startCamera} disabled={cameraLoading}
-                                    className="px-8 py-3.5 rounded-2xl font-bold text-white text-sm hover:scale-105 active:scale-95 transition-all disabled:opacity-50"
-                                    style={{background:'linear-gradient(135deg,#7c3aed,#4338ca)',boxShadow:'0 0 30px rgba(124,58,237,0.45)'}}>
-                                    {cameraLoading ? <span className="flex items-center gap-2"><span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"/>Opening…</span> : '🚀 Start Camera'}
-                                </button>
+                                {mpError && <div className="px-4 py-3 rounded-xl text-xs text-amber-300 max-w-sm" style={{background:'rgba(245,158,11,0.1)',border:'1px solid rgba(245,158,11,0.3)'}}>⚠️ {mpError}</div>}
+                                <div className="flex gap-3">
+                                    <button onClick={startCamera} disabled={cameraLoading}
+                                        className="px-8 py-3.5 rounded-2xl font-bold text-white text-sm hover:scale-105 active:scale-95 transition-all disabled:opacity-50"
+                                        style={{background:'linear-gradient(135deg,#7c3aed,#4338ca)',boxShadow:'0 0 30px rgba(124,58,237,0.45)'}}>
+                                        {cameraLoading ? <span className="flex items-center gap-2"><span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"/>Opening…</span> : '🚀 Start Camera'}
+                                    </button>
+                                    {!mpReady && mpScriptsLoaded.current.hands && (
+                                        <button onClick={retryMediaPipe}
+                                            className="px-6 py-3.5 rounded-2xl font-bold text-white text-sm hover:scale-105 active:scale-95 transition-all"
+                                            style={{background:'linear-gradient(135deg,#f59e0b,#d97706)',boxShadow:'0 0 20px rgba(245,158,11,0.3)'}}>
+                                            🔄 Retry Hand Tracking
+                                        </button>
+                                    )}
+                                </div>
                             </div>
                         )}
 

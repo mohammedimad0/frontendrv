@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 @font-face {
     font-family: 'OpenDyslexic';
@@ -10,17 +10,11 @@
 }
 
 :root {
-    --font-primary: 'OpenDyslexic', 'Lexend', "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", system-ui, -apple-system, sans-serif;
-    --font-size: 18px;
+    --font-primary: 'Inter', 'Lexend', "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", system-ui, -apple-system, sans-serif;
+    --font-size: 16px;
     --line-height: 1.5;
-    
-    /* Low-Contrast Warm Colors */
-    --bg-page: #FFFFE5; /* Soft Cream */
-    --bg-container: #FEFAF0; /* Off-White */
-    --color-text: #1A1A1A; /* Soft Black */
-    --border-color: #DCD7BA; /* Warm Muted Grey-Beige */
 
-    /* Okabe-Ito Colorblind-Safe Parameters */
+    /* Okabe-Ito Colorblind-Safe Parameters (kept for accessibility toolbar) */
     --color-blue: #0072B2;
     --color-orange: #E69F00;
     --color-teal: #009E73;
@@ -36,97 +30,7 @@
 @layer base {
     body {
         @apply antialiased;
-        font-family: var(--font-primary) !important;
-        font-size: 18px !important;
-        line-height: 1.5 !important;
-        background-color: var(--bg-page) !important;
-        color: var(--color-text) !important;
-        text-align: left !important;
-    }
-
-    /* Force all text nodes to use primary accessible fonts and left alignment */
-    h1, h2, h3, h4, h5, h6, p, span, a, button, select, input, textarea, label, li, td, th, div {
-        font-family: var(--font-primary) !important;
-        line-height: 1.5 !important;
-        text-align: left !important;
-    }
-
-    /* Base Font Sizes matching requirements */
-    p, span, a, button, select, input, textarea, label, li {
-        font-size: 18px !important;
-    }
-
-    /* Minimum Font Size of 16px for secondary labels, selects, options */
-    .text-xs, .text-sm, .text-caption, select, input, option, time, .text-slate-400, .text-slate-500 {
-        font-size: 16px !important;
-    }
-
-    /* Enforce low glare page backgrounds globally */
-    main, body, html {
-        background: var(--bg-page) !important;
-        background-color: var(--bg-page) !important;
-    }
-
-    /* Enforce Off-White container/card backgrounds with Muted Grey-Beige borders */
-    .bg-white, .bg-white\/70, .bg-white\/80, .bg-white\/90, .bg-white\/95, 
-    header, footer, card, aside, section, article, [class*="bg-white"],
-    .border-white\/60, .border-white\/80, .border-slate-200\/80, .border-slate-800 {
-        background-color: var(--bg-container) !important;
-        background: var(--bg-container) !important;
-        color: var(--color-text) !important;
-        border: 1.5px solid var(--border-color) !important;
-        box-shadow: 0 4px 12px rgba(26, 26, 26, 0.03) !important;
-        border-radius: 24px !important;
-    }
-
-    /* Accent color mappings: Safe Teal / Safe Sky Blue (subtle backdrops) */
-    .bg-slate-50, .bg-slate-100, .bg-slate-200, .bg-slate-200\/60, 
-    .bg-violet-50, .bg-violet-50\/60, .bg-violet-100, .bg-violet-500\/10,
-    .bg-emerald-50, .bg-emerald-100, .bg-blue-50, .bg-emerald-500\/10,
-    [class*="bg-violet-600/10"], [class*="bg-slate-50"], [class*="bg-slate-800"] {
-        background-color: var(--bg-container) !important;
-        background: var(--bg-container) !important;
-        color: var(--color-text) !important;
-        border-color: var(--border-color) !important;
-    }
-
-    /* Predictable interactive elements focus & hover states using high-visibility Safe Orange */
-    button, a, select, input, textarea {
-        transition: all 0.2s ease-in-out !important;
-        outline: none !important;
-    }
-    button:hover, a:hover, select:hover, input:hover {
-        background-color: var(--color-sky) !important; /* Safe Sky Blue hover feedback */
-        color: #1A1A1A !important;
-        border-color: var(--color-blue) !important;
-    }
-    /* Active focus rings mapping to Safe Orange #E69F00 */
-    button:focus, a:focus, select:focus, input:focus, textarea:focus,
-    button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible {
-        outline: 3px solid var(--color-orange) !important;
-        outline-offset: 2px !important;
-        box-shadow: 0 0 0 4px rgba(230, 159, 0, 0.2) !important;
-    }
-
-    /* Colorblind-safe Charts & Priority Variables mappings */
-    .bg-brand-purple, .bg-brand-purple\/60, .bg-violet-600, .bg-violet-500, .bg-indigo-600 {
-        background-color: var(--color-blue) !important; /* Safe Blue */
-        background: var(--color-blue) !important;
-        color: #FFFFFF !important;
-    }
-    
-    .bg-accent-teal, .bg-emerald-600, .bg-emerald-500, .bg-green-600, 
-    .bg-amber-500, .bg-yellow-500 {
-        background-color: var(--color-teal) !important; /* Safe Teal */
-        background: var(--color-teal) !important;
-        color: #FFFFFF !important;
-    }
-
-    /* Overwhelm alert & critical cancel states mapping to Safe Vermillion */
-    .bg-rose-500, .bg-rose-600, .bg-red-600 {
-        background-color: var(--color-vermillion) !important;
-        background: var(--color-vermillion) !important;
-        color: #FFFFFF !important;
+        font-family: var(--font-primary);
     }
 }
 
@@ -146,4 +50,153 @@
     .font-lexend {
         font-family: 'Lexend', "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif !important;
     }
+}
+
+/* ═══════════════════════════════════════════════════
+   Interactive UI Animations
+   ═══════════════════════════════════════════════════ */
+
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in-scale {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(124, 58, 237, 0.15); }
+    50% { box-shadow: 0 0 40px rgba(124, 58, 237, 0.35), 0 0 80px rgba(124, 58, 237, 0.1); }
+}
+
+@keyframes shimmer-border {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes float-gentle {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes ripple {
+    0% { transform: scale(0); opacity: 0.5; }
+    100% { transform: scale(4); opacity: 0; }
+}
+
+@keyframes slide-in-left {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes count-up-glow {
+    0% { text-shadow: 0 0 0 transparent; }
+    50% { text-shadow: 0 0 12px rgba(139, 92, 246, 0.6); }
+    100% { text-shadow: 0 0 0 transparent; }
+}
+
+@keyframes ar-bg-pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+}
+
+@keyframes card-entrance {
+    from { opacity: 0; transform: translateY(30px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Utility animation classes */
+.animate-fade-in-up {
+    animation: fade-in-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-fade-in-scale {
+    animation: fade-in-scale 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+}
+.animate-float-gentle {
+    animation: float-gentle 3s ease-in-out infinite;
+}
+.animate-gradient-shift {
+    background-size: 200% 200%;
+    animation: gradient-shift 4s ease infinite;
+}
+.animate-shimmer-border {
+    background-size: 200% 100%;
+    animation: shimmer-border 3s linear infinite;
+}
+.animate-card-entrance {
+    animation: card-entrance 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Staggered entrance delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+
+/* Interactive card hover effects */
+.interactive-card {
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.interactive-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 0 40px rgba(124, 58, 237, 0.08);
+}
+
+/* AR card special glow */
+.ar-card-glow {
+    position: relative;
+    overflow: hidden;
+}
+.ar-card-glow::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #7c3aed, #4f46e5, #06b6d4, #7c3aed);
+    background-size: 300% 300%;
+    animation: gradient-shift 4s ease infinite;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+.ar-card-glow:hover::before {
+    opacity: 1;
+}
+
+/* Glassmorphism utility */
+.glass {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.2);
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.4);
 }
