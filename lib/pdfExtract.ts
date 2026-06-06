@@ -103,7 +103,7 @@ async function extractTextWithCustomPageRender(buffer: Buffer): Promise<{ text: 
 
             for (const item of textContent.items || []) {
                 const transform = item.transform || item.transformMatrix || []
-                const y = typeof transform[5] === 'number' ? transform[5] : lastY
+                const y: number | null = typeof transform[5] === 'number' ? transform[5] : lastY
                 if (lastY !== null && y !== null && Math.abs(y - lastY) > 5) {
                     pageText += '\n'
                 }

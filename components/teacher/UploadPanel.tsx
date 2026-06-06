@@ -3,20 +3,6 @@
 import { useRef, useState } from 'react'
 import { UploadMetadata } from '@/lib/types'
 
-const CLASSES = [6, 7, 8, 9, 10]
-const SUBJECTS = [
-    { id: 'science', label: 'Science', icon: '⚗️' },
-    { id: 'maths', label: 'Maths', icon: '🔢' },
-    { id: 'social-science', label: 'Social Science', icon: '🌍' },
-    { id: 'english', label: 'English', icon: '📚' },
-    { id: 'hindi', label: 'Hindi', icon: '🗣️' },
-]
-const BOARDS = [
-    { id: 'ncert', label: 'NCERT' },
-    { id: 'scert', label: 'SCERT' },
-    { id: 'state-board', label: 'State Board' },
-]
-
 interface UploadPanelProps {
     onSubmit: (metadata: UploadMetadata) => void
     isLoading?: boolean
@@ -27,9 +13,6 @@ export function UploadPanel({ onSubmit, isLoading = false }: UploadPanelProps) {
     const [mode, setMode] = useState<'upload' | 'paste'>('upload')
     const [file, setFile] = useState<File | null>(null)
     const [text, setText] = useState('')
-    const [selectedClass, setSelectedClass] = useState<number | null>(null)
-    const [selectedSubject, setSelectedSubject] = useState<string | null>(null)
-    const [selectedBoard, setSelectedBoard] = useState<string>('ncert')
 
     const isValid =
         (mode === 'upload' && file) || (mode === 'paste' && text.trim())
@@ -60,17 +43,12 @@ export function UploadPanel({ onSubmit, isLoading = false }: UploadPanelProps) {
     }
 
     const handleSubmit = () => {
-        if (!selectedClass || !selectedSubject) {
-            alert('Please select class and subject')
-            return
-        }
-
         onSubmit({
             file: mode === 'upload' ? file || undefined : undefined,
             text: mode === 'paste' ? text : undefined,
-            class_level: selectedClass,
-            subject: selectedSubject,
-            board: selectedBoard,
+            class_level: 8,
+            subject: 'science',
+            board: 'ncert',
         })
     }
 
@@ -121,7 +99,7 @@ export function UploadPanel({ onSubmit, isLoading = false }: UploadPanelProps) {
                     />
                     <div className="text-4xl mb-3">📄</div>
                     <p className="text-lg font-medium text-dark-text">
-                        Drop NCERT PDF here or click to browse
+                        Drop PDF here or click to browse
                     </p>
                     {file && (
                         <p className="text-sm text-accent-teal mt-2">✓ {file.name}</p>
@@ -134,83 +112,16 @@ export function UploadPanel({ onSubmit, isLoading = false }: UploadPanelProps) {
                 <textarea
                     value={text}
                     onChange={(e) => setText(e.target.value)}
-                    placeholder="Paste NCERT text here. Example: 'Photosynthesis is the process by which plants convert light energy...'"
+                    placeholder="Paste chapter text here. Example: 'Photosynthesis is the process by which plants convert light energy...'"
                     className="w-full h-40 p-4 border border-gray-300 rounded-lg font-sans focus:outline-none focus:ring-2 focus:ring-brand-purple"
                     disabled={isLoading}
                 />
             )}
 
-            {/* Class Selector */}
-            <div>
-                <label className="block text-sm font-medium text-dark-text mb-3">
-                    Class
-                </label>
-                <div className="flex gap-2 flex-wrap">
-                    {CLASSES.map((cls) => (
-                        <button
-                            key={cls}
-                            onClick={() => setSelectedClass(cls)}
-                            className={`px-4 py-2 rounded-full font-medium transition-colors ${selectedClass === cls
-                                    ? 'bg-brand-purple text-white'
-                                    : 'bg-gray-100 text-dark-text hover:bg-gray-200'
-                                }`}
-                            disabled={isLoading}
-                        >
-                            Class {cls}
-                        </button>
-                    ))}
-                </div>
-            </div>
-
-            {/* Subject Selector */}
-            <div>
-                <label className="block text-sm font-medium text-dark-text mb-3">
-                    Subject
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-                    {SUBJECTS.map((subject) => (
-                        <button
-                            key={subject.id}
-                            onClick={() => setSelectedSubject(subject.id)}
-                            className={`p-4 rounded-lg font-medium transition-colors flex flex-col items-center gap-2 ${selectedSubject === subject.id
-                                    ? 'bg-brand-purple text-white'
-                                    : 'bg-gray-100 text-dark-text hover:bg-gray-200'
-                                }`}
-                            disabled={isLoading}
-                        >
-                            <span className="text-2xl">{subject.icon}</span>
-                            <span className="text-xs">{subject.label}</span>
-                        </button>
-                    ))}
-                </div>
-            </div>
-
-            {/* Board Selector */}
-            <div>
-                <label className="block text-sm font-medium text-dark-text mb-3">
-                    Board
-                </label>
-                <div className="flex gap-2 flex-wrap">
-                    {BOARDS.map((board) => (
-                        <button
-                            key={board.id}
-                            onClick={() => setSelectedBoard(board.id)}
-                            className={`px-4 py-2 rounded-lg font-medium transition-colors ${selectedBoard === board.id
-                                    ? 'bg-brand-purple text-white'
-                                    : 'bg-gray-100 text-dark-text hover:bg-gray-200'
-                                }`}
-                            disabled={isLoading}
-                        >
-                            {board.label}
-                        </button>
-                    ))}
-                </div>
-            </div>
-
             {/* Submit Button */}
             <button
                 onClick={handleSubmit}
-                disabled={!isValid || !selectedClass || !selectedSubject || isLoading}
+                disabled={!isValid || isLoading}
                 className="w-full bg-brand-purple text-white py-3 rounded-lg font-bold text-lg hover:bg-brand-purple/90 disabled:bg-gray-400 transition-colors disabled:cursor-not-allowed"
             >
                 {isLoading ? 'Processing...' : 'Transform Chapter'}

@@ -11,6 +11,7 @@ import { TTSControls } from '@/components/student/TTSControls'
 import { GlossaryPanel } from '@/components/student/GlossaryPanel'
 import { AccessibilityBar } from '@/components/student/AccessibilityBar'
 import { exportChunksPDF } from '@/lib/exportChunksPDF'
+import { ARPdfViewer } from '@/components/shared/ARPdfViewer'
 
 interface Question {
     id: string
@@ -47,6 +48,7 @@ export default function StudentReaderPage({
     const reading = useReading(params.chapterId, chapter?.chunks.length || 0)
     const accessibility = useAccessibility()
     const [glossaryOpen, setGlossaryOpen] = useState(false)
+    const [arViewerOpen, setArViewerOpen] = useState(false)
 
     // Test & Metrics States
     const [quizActive, setQuizActive] = useState(false)
@@ -400,6 +402,7 @@ export default function StudentReaderPage({
     const isLastChunk = reading.currentChunkIndex === chapter.chunks.length - 1
 
     return (
+        <>
         <div
             className="min-h-screen transition-colors duration-500"
             style={{
@@ -561,6 +564,18 @@ export default function StudentReaderPage({
                     <>
                         {/* Glossary Panel Toggle */}
                         <div className="fixed right-6 bottom-36 z-20 flex flex-col gap-3">
+                            {/* AR PDF Viewer Button */}
+                            <button
+                                onClick={() => setArViewerOpen(true)}
+                                className="w-14 h-14 rounded-full text-white shadow-xl transition flex items-center justify-center text-xl hover:scale-110"
+                                style={{
+                                    background: 'linear-gradient(135deg, #7c3aed, #4f46e5)',
+                                    boxShadow: '0 0 20px rgba(124,58,237,0.5)',
+                                }}
+                                title="Open AR PDF Viewer"
+                            >
+                                🔮
+                            </button>
                             <button
                                 onClick={() => chapter && exportChunksPDF(chapter, {
                                     includeGlossary: true,
@@ -702,6 +717,14 @@ export default function StudentReaderPage({
                 )}
             </div>
         </div>
+
+        {/* AR PDF Viewer Modal */}
+        <ARPdfViewer
+            isOpen={arViewerOpen}
+            onClose={() => setArViewerOpen(false)}
+            mode="student"
+        />
+        </>
     )
 }
 
