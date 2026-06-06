@@ -10,7 +10,7 @@
 }
 
 :root {
-    --font-primary: 'OpenDyslexic', 'Lexend', system-ui, -apple-system, sans-serif;
+    --font-primary: 'OpenDyslexic', 'Lexend', "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", system-ui, -apple-system, sans-serif;
     --font-size: 18px;
     --line-height: 1.5;
     
@@ -140,10 +140,10 @@
     }
 
     .font-opendyslexic {
-        font-family: 'OpenDyslexic', sans-serif !important;
+        font-family: 'OpenDyslexic', "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif !important;
     }
 
     .font-lexend {
-        font-family: 'OpenDyslexic', sans-serif !important;
+        font-family: 'Lexend', "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif !important;
     }
 }

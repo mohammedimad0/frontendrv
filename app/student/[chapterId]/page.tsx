@@ -30,18 +30,18 @@ export default function StudentReaderPage({
     const [studentId, setStudentId] = useState<string | null>(null)
     const [studentName, setStudentName] = useState('Rohan Sharma')
     const [studentProfile, setStudentProfile] = useState('dyslexia')
-    const [cognitiveScore, setCognitiveScore] = useState<number | null>(null)
+
 
     // Load student registry data on mount
     useEffect(() => {
         const storedId = localStorage.getItem('neuroadapt_student_id')
         const storedName = localStorage.getItem('neuroadapt_student_name')
         const storedProfile = localStorage.getItem('neuroadapt_profile')
-        const savedScore = localStorage.getItem('neuroadapt_cognitive_score')
+
         if (storedId) setStudentId(storedId)
         if (storedName) setStudentName(storedName)
         if (storedProfile) setStudentProfile(storedProfile)
-        if (savedScore) setCognitiveScore(Number(savedScore))
+
     }, [])
 
     const { chapter, loading, error } = useChapter(params.chapterId, studentId)
@@ -65,8 +65,7 @@ export default function StudentReaderPage({
         xpPointsEarned: number
         attentionSpanScore: number
     } | null>(null)
-    const [studyPlan, setStudyPlan] = useState<string | null>(null)
-    const [planLoading, setPlanLoading] = useState(false)
+
 
     // Accessibility features dynamic tracker for Comfort Score
     const [rulerActivated, setRulerActivated] = useState(false)
@@ -332,40 +331,7 @@ export default function StudentReaderPage({
         return reading.completedChunks.length
     }
 
-    const generateStudyPlan = async () => {
-        if (!reportData || !chapter) return
-        setPlanLoading(true)
-        try {
-            const res = await fetch('/api/generate-plan', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    studentId,
-                    studentName,
-                    profile: studentProfile,
-                    score: reportData.score,
-                    wpm: reportData.wpm,
-                    comfortScore: reportData.comfortScore,
-                    attentionSpanScore: reportData.attentionSpanScore,
-                    chapterTitle: chapter.title,
-                    durationSec: reportData.durationSec
-                })
-            })
-            if (res.ok) {
-                const data = await res.json()
-                setStudyPlan(data.plan)
-                setCognitiveScore(data.cognitiveScore)
-                // Also persist to localStorage for the dashboard
-                localStorage.setItem('neuroadapt_study_plan', data.plan)
-                localStorage.setItem('neuroadapt_plan_date', new Date().toISOString())
-                localStorage.setItem('neuroadapt_cognitive_score', String(data.cognitiveScore))
-            }
-        } catch (err) {
-            console.error('Failed to generate study plan:', err)
-        } finally {
-            setPlanLoading(false)
-        }
-    }
+
 
     if (loading) {
         return (
@@ -666,42 +632,10 @@ export default function StudentReaderPage({
                             <div className="bg-white/5 rounded-2xl p-4 text-xs text-slate-400 leading-relaxed text-left flex gap-3.5">
                                 <span className="text-xl">👩‍🏫</span>
                                 <div>
-                                    <span className="font-bold text-white block">Nova Assessment Feedback:</span>
-                                    “Your attention span metrics remain stable. Applying OpenDyslexic visual supports helped secure a high comfort score. Dynamic logs successfully registered!”
+                                    <span className="font-bold text-white block">Assessment Feedback:</span>
+                                    “Your attention span metrics remain stable. Applying visual supports helped secure a high comfort score. Dynamic logs successfully registered!”
                                 </div>
                             </div>
-
-                            {/* AI Study Plan Section */}
-                            {!studyPlan && !planLoading && (
-                                <button
-                                    onClick={generateStudyPlan}
-                                    className="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold rounded-2xl shadow-lg shadow-emerald-500/20 transition-all text-sm flex items-center justify-center gap-2"
-                                >
-                                    <span>🧠</span> Generate My Study Plan
-                                </button>
-                            )}
-
-                            {planLoading && (
-                                <div className="w-full py-4 flex flex-col items-center gap-2">
-                                    <div className="animate-spin rounded-full h-8 w-8 border-4 border-emerald-400 border-t-transparent" />
-                                    <span className="text-xs text-emerald-400 font-semibold">AI is crafting your personalized study plan...</span>
-                                </div>
-                            )}
-
-                            {studyPlan && (
-                                <div className="w-full bg-white/5 border border-emerald-500/20 rounded-3xl p-5 space-y-3 text-left max-h-64 overflow-y-auto">
-                                    <div className="flex items-center gap-2">
-                                        <span className="text-lg">🗓️</span>
-                                        <span className="text-sm font-bold text-emerald-400">Your Personalized Study Plan</span>
-                                    </div>
-                                    <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3 text-xs text-emerald-400 leading-relaxed font-semibold">
-                                        🚀 Because your cognitive score is {cognitiveScore || 75} in this evaluation, this study plan is designed to be better suited to your learning pace.
-                                    </div>
-                                    <div className="text-xs text-slate-300 leading-relaxed whitespace-pre-line">
-                                        {studyPlan}
-                                    </div>
-                                </div>
-                            )}
 
                             <button
                                 onClick={() => {

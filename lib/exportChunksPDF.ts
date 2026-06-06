@@ -108,7 +108,7 @@ export async function exportChunksPDF(
   doc.roundedRect(margin, y - 2, cW, 28, 3, 3, 'F')
   doc.setFontSize(8).setFont('helvetica', 'bold')
   setColor(PURPLE)
-  doc.text('📚  About This Document', margin + 5, y + 5)
+  doc.text('About This Document', margin + 5, y + 5)
   doc.setFontSize(7.5).setFont('helvetica', 'normal')
   setColor([60, 60, 80])
   y = wrappedText(
@@ -139,7 +139,7 @@ export async function exportChunksPDF(
       doc.roundedRect(margin, y - 2, cW, 10, 2, 2, 'F')
       doc.setFontSize(7.5).setFont('helvetica', 'bolditalic')
       setColor(PURPLE)
-      const objLines = doc.splitTextToSize(`🎯  ${chunk.objective}`, cW - 6)
+      const objLines = doc.splitTextToSize(`Objective: ${chunk.objective}`, cW - 6)
       doc.text(objLines, margin + 3, y + 4)
       y += objLines.length * 4 + 6
     }
@@ -168,7 +168,7 @@ export async function exportChunksPDF(
       doc.roundedRect(margin, y - 2, cW, boxH, 2, 2, 'F')
       doc.setFontSize(7.5).setFont('helvetica', 'bold')
       setColor(TEAL)
-      doc.text('✅  Simplified (Dyslexia-Friendly):', margin + 4, y + 5)
+      doc.text('Simplified (Dyslexia-Friendly):', margin + 4, y + 5)
       y += 9
       doc.setFont('helvetica', 'normal')
       setColor([20, 80, 60])
@@ -216,7 +216,7 @@ export async function exportChunksPDF(
       ensureSpace(12)
       doc.setFontSize(7.5).setFont('helvetica', 'bold')
       setColor([60, 60, 80])
-      doc.text('📖  Glossary (this section):', margin, y)
+      doc.text('Glossary (this section):', margin, y)
       y += 4
 
       Object.entries(chunk.glossary).forEach(([term, def]) => {
@@ -250,7 +250,7 @@ export async function exportChunksPDF(
     doc.rect(0, y - 10, pageW, 16, 'F')
     setColor(WHITE)
     doc.setFontSize(12).setFont('helvetica', 'bold')
-    doc.text('📖  Consolidated Glossary  (All Sections)', margin, y)
+    doc.text('Consolidated Glossary (All Sections)', margin, y)
     y += 14
 
     // Collect and deduplicate all glossary terms across chunks
@@ -305,7 +305,7 @@ export async function exportChunksPDF(
       doc.rect(0, y - 10, pageW, 16, 'F')
       setColor(WHITE)
       doc.setFontSize(12).setFont('helvetica', 'bold')
-      doc.text('🔑  Core Facts Summary  (Quick Revision)', margin, y)
+      doc.text('Core Facts Summary (Quick Revision)', margin, y)
       y += 14
 
       allFacts.forEach((fact, i) => {

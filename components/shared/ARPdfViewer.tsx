@@ -363,7 +363,7 @@ export function ARPdfViewer({ isOpen, onClose }: ARPdfViewerProps) {
         ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2)
         ctx.fillStyle = color; ctx.fill()
         /* gesture label */
-        ctx.shadowBlur = 0; ctx.font = 'bold 12px system-ui'; ctx.fillStyle = 'rgba(255,255,255,0.9)'
+        ctx.shadowBlur = 0; ctx.font = 'bold 12px "Segoe UI Emoji", "Apple Color Emoji", "Segoe UI Symbol", "Noto Color Emoji", system-ui, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.9)'
         ctx.textAlign = 'center'; ctx.fillText(g === 'pinch' ? '🤏' : g === 'open' ? '✋' : g === 'point' ? '☝️' : g === 'fist' ? '✊' : '', x, y - 22)
         ctx.restore()
     }
@@ -474,7 +474,7 @@ export function ARPdfViewer({ isOpen, onClose }: ARPdfViewerProps) {
                 if (t > 0.15) {
                     ctx.globalAlpha = Math.max(0, 1 - t * 1.4)
                     ctx.save(); ctx.translate(b.x, b.y); ctx.scale(1 + t * 0.8, 1 + t * 0.8)
-                    ctx.font = 'bold 18px system-ui'; ctx.fillStyle = `hsl(${b.hue},100%,80%)`
+                    ctx.font = 'bold 18px "Segoe UI Emoji", "Apple Color Emoji", "Segoe UI Symbol", "Noto Color Emoji", system-ui, sans-serif'; ctx.fillStyle = `hsl(${b.hue},100%,80%)`
                     ctx.shadowColor = `hsl(${b.hue},100%,70%)`; ctx.shadowBlur = 20
                     ctx.fillText(`✨ +10`, 0, 0)
                     ctx.restore(); ctx.globalAlpha = 1
@@ -502,12 +502,12 @@ export function ARPdfViewer({ isOpen, onClose }: ARPdfViewerProps) {
             }
             /* emoji */
             const fs = Math.min(22, b.r * 0.38)
-            ctx.font = `${fs}px system-ui`; ctx.fillStyle = 'white'
+            ctx.font = `${fs}px "Segoe UI Emoji", "Apple Color Emoji", "Segoe UI Symbol", "Noto Color Emoji", system-ui, sans-serif`; ctx.fillStyle = 'white'
             ctx.shadowColor = 'rgba(0,0,0,0.8)'; ctx.shadowBlur = 4
             ctx.fillText(b.emoji, b.x, b.y - b.r * 0.22)
             /* word */
             const wfs = Math.min(13, b.r * 0.2)
-            ctx.font = `bold ${wfs}px system-ui`
+            ctx.font = `bold ${wfs}px "Segoe UI Emoji", "Apple Color Emoji", "Segoe UI Symbol", "Noto Color Emoji", system-ui, sans-serif`
             const disp = b.word.length > 15 ? b.word.slice(0, 13) + '…' : b.word
             ctx.fillText(disp, b.x, b.y + b.r * 0.25, b.r * 1.7)
             ctx.shadowBlur = 0
@@ -517,7 +517,7 @@ export function ARPdfViewer({ isOpen, onClose }: ARPdfViewerProps) {
         /* ── HUD ── */
         ctx.save()
         /* Score */
-        ctx.font = 'bold 26px system-ui'; ctx.fillStyle = '#fbbf24'
+        ctx.font = 'bold 26px "Segoe UI Emoji", "Apple Color Emoji", "Segoe UI Symbol", "Noto Color Emoji", system-ui, sans-serif'; ctx.fillStyle = '#fbbf24'
         ctx.textAlign = 'left'; ctx.textBaseline = 'top'
         ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 12
         ctx.fillText(`⭐ ${scoreRef.current}`, 14, 14)
@@ -525,15 +525,15 @@ export function ARPdfViewer({ isOpen, onClose }: ARPdfViewerProps) {
         const t = timeLeftRef.current
         ctx.fillStyle = t <= 10 ? '#ff6b6b' : '#ffffff'
         ctx.shadowColor = t <= 10 ? '#ff6b6b' : 'transparent'
-        ctx.font = 'bold 22px system-ui'; ctx.textAlign = 'center'
+        ctx.font = 'bold 22px "Segoe UI Emoji", "Apple Color Emoji", "Segoe UI Symbol", "Noto Color Emoji", system-ui, sans-serif'; ctx.textAlign = 'center'
         ctx.fillText(`⏱ ${t}s`, W / 2, 14)
         /* Lives */
         ctx.textAlign = 'right'; ctx.fillStyle = '#ff6b6b'; ctx.shadowColor = '#ff6b6b'
-        ctx.font = '22px system-ui'
+        ctx.font = '22px "Segoe UI Emoji", "Apple Color Emoji", "Segoe UI Symbol", "Noto Color Emoji", system-ui, sans-serif'
         ctx.fillText('❤️'.repeat(livesRef.current) + '🖤'.repeat(Math.max(0, 3 - livesRef.current)), W - 14, 14)
         ctx.shadowBlur = 0
         /* Guide */
-        ctx.font = '13px system-ui'; ctx.fillStyle = 'rgba(255,255,255,0.55)'
+        ctx.font = '13px "Segoe UI Emoji", "Apple Color Emoji", "Segoe UI Symbol", "Noto Color Emoji", system-ui, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.55)'
         ctx.textAlign = 'center'
         ctx.fillText('☝️ Point at bubble — hold finger to catch!', W / 2, H - 20)
         ctx.restore()
@@ -609,7 +609,7 @@ export function ARPdfViewer({ isOpen, onClose }: ARPdfViewerProps) {
                         ctx.restore()
                         // Draw "loading hand tracking" indicator
                         ctx.save()
-                        ctx.font = 'bold 14px system-ui'
+                        ctx.font = 'bold 14px "Segoe UI Emoji", "Apple Color Emoji", "Segoe UI Symbol", "Noto Color Emoji", system-ui, sans-serif'
                         ctx.fillStyle = 'rgba(0,0,0,0.55)'
                         ctx.fillRect(0, H - 40, W, 40)
                         ctx.fillStyle = '#fbbf24'

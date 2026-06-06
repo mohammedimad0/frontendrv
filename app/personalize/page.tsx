@@ -368,7 +368,7 @@ export default function PersonalizePage() {
                         <div className="w-full rounded-2xl bg-violet-50 border border-violet-100 p-4 text-left flex gap-3 text-xs text-slate-700">
                             <span className="text-lg">👋</span>
                             <div>
-                                <span className="font-bold text-slate-900 block">A message from Nova (your AI Companion):</span>
+                                <span className="font-bold text-slate-900 block">Friendly Onboarding Tip:</span>
                                 "Take your time responding. There are no correct answers. We are just seeking to understand how you feel comfortable studying!"
                             </div>
                         </div>
